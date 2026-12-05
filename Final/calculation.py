@@ -201,6 +201,8 @@ print(panelsInSolution)
 print("The amount of area occupied by the solar panels in km:")
 print(finalSolarPanelArea)
 
+print("Grid space constraint:")
+print(limit)
 
 totalWeightedDistance = 0
 for g in usedGrids:
@@ -208,3 +210,27 @@ for g in usedGrids:
 
 print("The Total Weighted Distance Between Population centers and power generation sites is:")
 print(totalWeightedDistance)
+
+ecoCostWeight = 0
+vegetationWeight = 0
+terrainWeight = 0
+for g in usedGrids:
+    eco = grid_parser.eco_data[g[0]][g[1]]
+    vegetationWeight += 0.1*eco[0]
+    terrainWeight += 0.1*eco[1]
+
+print("Vegetation Weight:")
+print(vegetationWeight)
+print("Terrain Weight:")
+print(terrainWeight)
+
+ecoCostWeight = (0.4*vegetationWeight + 0.6*terrainWeight) / len(usedGrids)
+print("Total Eco Weight Cost:")
+print(ecoCostWeight)
+
+#USD Cost. Does not account for bulk rates
+perPanelCost = 220
+
+finalSolarPanelCost = ((panelsInSolution)*perPanelCost)/(0.5+(ecoCostWeight*0.5))
+print("Estimated USD price to install all solar panels:")
+print(finalSolarPanelCost)

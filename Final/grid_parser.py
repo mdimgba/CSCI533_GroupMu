@@ -97,4 +97,4 @@ for index, data in enumerate(sun_data):
 #print(popDataCenters)
 popDataCenters = sorted(popDataCenters, key=lambda x: x[2], reverse=True)
 #print(popDataCenters)
-print(popDataCenters[0][2])
+#print(popDataCenters[0][2])
